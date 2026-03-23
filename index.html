@@ -21,7 +21,6 @@
             padding: 20px;
             position: relative;
             overflow-x: hidden;
-            cursor: pointer;
         }
 
         .floating-hearts {
@@ -31,26 +30,31 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
-            z-index: 1;
+            z-index: 20;
         }
 
         .heart {
             position: absolute;
             font-size: 22px;
-            opacity: 0.8;
-            animation: floatUpDown 7s linear infinite;
+            opacity: 0.9;
+            animation: floatOverText 8s linear infinite;
             filter: drop-shadow(0 0 3px #ff99bb);
+            pointer-events: none;
         }
 
-        @keyframes floatUpDown {
+        @keyframes floatOverText {
             0% {
-                transform: translateY(100vh) rotate(0deg);
+                transform: translateY(100vh) translateX(-20px) rotate(0deg);
                 opacity: 0;
             }
-            10% { opacity: 0.9; }
-            90% { opacity: 0.9; }
+            10% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.9;
+            }
             100% {
-                transform: translateY(-20vh) rotate(360deg);
+                transform: translateY(-20vh) translateX(40px) rotate(360deg);
                 opacity: 0;
             }
         }
@@ -225,19 +229,19 @@
             heart.innerHTML = heartsList[Math.floor(Math.random() * heartsList.length)];
             heart.style.left = Math.random() * 100 + '%';
             heart.style.fontSize = Math.random() * 35 + 15 + 'px';
-            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
-            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.animationDuration = Math.random() * 6 + 6 + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
             document.getElementById('floatingHearts').appendChild(heart);
             
             setTimeout(() => {
                 heart.remove();
-            }, 8000);
+            }, 10000);
         }
 
-        setInterval(createHeart, 250);
+        setInterval(createHeart, 200);
         
-        for(let i = 0; i < 35; i++) {
-            setTimeout(createHeart, i * 150);
+        for(let i = 0; i < 50; i++) {
+            setTimeout(createHeart, i * 100);
         }
     </script>
 </body>
